@@ -660,9 +660,12 @@ int patch_qa_flags() {
       security_flags, target_id, qa_flags, utoken_flags);
 
   security_flags |= 0x14;
-  target_id = 0x82;
   qa_flags |= 0x10300;
   utoken_flags |= 1;
+
+  if (target_id != 0x81) {
+    target_id = 0x82;
+  }
 
   if (version >= 0x7000000u) {
     if (iommu_init() != 0) {
